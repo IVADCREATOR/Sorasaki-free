@@ -20,7 +20,9 @@ const ehRuido = (args) => {
   return RUIDO.some((r) => texto.startsWith(r));
 };
 
-for (const nivel of ["log", "info", "warn", "error", "debug"]) {
+const depurar = /^(1|true|sim)$/i.test(String(process.env.SORASAKI_DEBUG || ""));
+
+for (const nivel of depurar ? [] : ["log", "info", "warn", "error", "debug"]) {
   const original = console[nivel].bind(console);
   console[nivel] = (...args) => {
     if (ehRuido(args)) return;

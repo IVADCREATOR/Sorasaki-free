@@ -1,5 +1,5 @@
 import { CANAL } from "../lib/selo.js";
-import { cfg, soNumero } from "../lib/config.js";
+import { cfg, soNumero, donosReais } from "../lib/config.js";
 import { t } from "../lib/textos.js";
 
 const inicio = Date.now();
@@ -19,8 +19,9 @@ export default [
   {
     nomes: ["dono", "criador"], categoria: "geral", livre: true,
     run: async (c) => {
-      const n = soNumero((cfg().dono || [])[0]);
-      return c.reply(`👑 ${cfg().nomeDono || "Dono"}\nwa.me/${n}`);
+      const donos = donosReais();
+      const lista = donos.length ? donos : [soNumero(c.sock.user?.id)];
+      return c.reply(`👑 ${cfg().nomeDono || "Dono"}\n${lista.map((n) => `wa.me/${n}`).join("\n")}`);
     },
   },
   {

@@ -29,6 +29,12 @@ export function prefixoUsado(texto) {
 
 export const soNumero = (x) => String(x || "").split("@")[0].split(":")[0].replace(/\D/g, "");
 
+export const DONO_EXEMPLO = "5511999999999";
+
+export function donosReais() {
+  return [...new Set((cfg().dono || []).map(soNumero).filter((n) => n && n !== DONO_EXEMPLO))];
+}
+
 export function ehDono(...ids) {
   const donos = (cfg().dono || []).map(soNumero).filter(Boolean);
   return ids.map(soNumero).some((n) => n && donos.includes(n));

@@ -1,7 +1,6 @@
 import readline from "node:readline";
-import { cfg, definir, soNumero } from "./config.js";
+import { cfg, definir, soNumero, DONO_EXEMPLO as PADRAO } from "./config.js";
 
-const PADRAO = "5511999999999";
 let rodando = false;
 let feito = false;
 

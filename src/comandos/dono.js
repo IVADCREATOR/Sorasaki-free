@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { downloadMediaMessage } from "baileys";
-import { cfg, definir, soNumero, prefixosExtras } from "../lib/config.js";
+import { cfg, definir, soNumero, prefixosExtras, donosReais } from "../lib/config.js";
 import { PASTA_DADOS } from "../lib/banco.js";
 import { t, PADRAO, definirTexto, resetarTexto } from "../lib/textos.js";
 
@@ -152,7 +152,7 @@ export default [
     run: async (c) => {
       const n = soNumero(c.alvo() || "");
       if (!n) return c.reply(t("marqueAlguem"));
-      definir("dono", [...new Set([...(cfg().dono || []).map(soNumero), n])]);
+      definir("dono", [...new Set([...donosReais(), n])]);
       return c.reply(t("feito"));
     },
   },
@@ -160,7 +160,7 @@ export default [
     nomes: ["rmdono"], ...DONO, desc: "número",
     run: async (c) => {
       const n = soNumero(c.alvo() || "");
-      const lista = (cfg().dono || []).map(soNumero).filter((x) => x !== n);
+      const lista = donosReais().filter((x) => x !== n);
       if (!lista.length) return c.reply("⚠️ Precisa ficar pelo menos 1 dono.");
       definir("dono", lista);
       return c.reply(t("feito"));

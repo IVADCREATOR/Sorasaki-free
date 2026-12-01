@@ -6,6 +6,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
+    "configurar": "node index.js --configurar",
     "atualizar": "git pull --autostash origin main && npm install"
   },
   "engines": {

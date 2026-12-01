@@ -176,7 +176,13 @@ Assim ela atualiza sozinha toda vez que reiniciar.
 
 ## ⚙️ Configuração
 
-Edite o `config.json` antes de ligar:
+Na primeira vez que ela conecta pelo Termux, ela mesma pergunta o **número do dono** (pode ser outro número ou o próprio bot), o **nome do dono** e o **prefixo**. Para refazer depois:
+
+```
+npm run configurar
+```
+
+Se preferir (ou na Square Cloud, que não tem como digitar), edite o `config.json` antes de ligar:
 
 ```json
 {

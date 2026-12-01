@@ -33,8 +33,7 @@ function perguntar(texto) {
 
 export async function iniciar() {
   const { state, saveCreds } = await useMultiFileAuthState(PASTA_SESSAO);
-  let versao;
-  try { versao = (await fetchLatestBaileysVersion()).version; } catch {}
+  const versao = [2, 3000, 1056616254];
 
   let usandoCodigo = false;
   let pedindo = false;
@@ -50,7 +49,7 @@ export async function iniciar() {
     usandoCodigo = Boolean(numero);
   }
   const sock = makeWASocket({
-    ...(versao ? { version: versao } : {}),
+    version: versao,
     logger: silencioso,
     browser: Browsers.macOS("Chrome"),
     auth: { creds: state.creds, keys: makeCacheableSignalKeyStore(state.keys, silencioso) },
@@ -63,7 +62,7 @@ export async function iniciar() {
     shouldIgnoreJid: (j) => String(j).endsWith("@broadcast") || String(j).endsWith("@newsletter"),
     getMessage: async (key) => guardadas.get(key?.id),
     cachedGroupMetadata: async (jid) => metaEmCache(jid),
-  });
+});
 
   const pedirCodigo = async () => {
     if (!usandoCodigo || pedindo || codigoPedido || state.creds.registered) return;

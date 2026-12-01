@@ -6,9 +6,20 @@ import { respostaDeBotao } from "./lib/botoes.js";
 import { COMANDOS } from "./comandos/index.js";
 import { grupoAtivo } from "./lib/aluguel.js";
 import { convivencia, votoEnquete } from "./rpg/ganchos.js";
+import { parceiroDe, avaliarLink } from "./lib/parcerias.js";
 
 const metas = new Map();
 const LINK = /(chat\.whatsapp\.com\/|wa\.me\/|https?:\/\/|www\.)/i;
+const CONVITE = /chat\.whatsapp\.com\/(?:invite\/)?[A-Za-z0-9]{10,}/i;
+const convites = new Map();
+async function conviteDoGrupo(sock, jid) {
+  const c = convites.get(jid);
+  if (c && Date.now() - c.em < 10 * 60_000) return c.link;
+  const codigo = await sock.groupInviteCode(jid).catch(() => null);
+  const link = codigo ? `chat.whatsapp.com/${codigo}` : null;
+  convites.set(jid, { link, em: Date.now() });
+  return link;
+}
 
 export const esquecerGrupo = (jid) => metas.delete(jid);
 
@@ -37,9 +48,6 @@ export function idsDoMembro(meta, ...ids) {
   return [...new Set([...ids, p?.id, p?.jid, p?.lid, p?.phoneNumber].filter(Boolean).map(soNumero).filter(Boolean))];
 }
 
-export function parceiroDe(g, ids) {
-  return Object.entries(g.parceiros || {}).find(([, v]) => (v.ids || []).some((i) => ids.includes(i))) || null;
-}
 
 export const naListaNegra = (g, ids) => (g.listanegra || []).some((n) => ids.includes(n));
 
@@ -120,15 +128,25 @@ export async function aoReceber(sock, msg) {
     }
 
     if (!isAdmin && texto) {
-      if (g.antilink && g.parceria && LINK.test(texto)) {
-        const par = parceiroDe(g, meusIds);
-        if (par) {
-          const [, v] = par;
-          if (v.dia !== hoje()) { v.dia = hoje(); v.usados = 0; }
-          if (v.usados < v.limite) {
-            v.usados++;
+      if (g.parceria) {
+        const convite = CONVITE.test(texto);
+        const temLink = convite || LINK.test(texto);
+        const par = temLink ? parceiroDe(g, meusIds) : null;
+        if (convite || par) {
+          const meuLink = convite ? await conviteDoGrupo(sock, jid) : null;
+          if (!(meuLink && texto.includes(meuLink))) {
+            const r = avaliarLink(g, meusIds);
             salvarGrupo();
-            return sock.sendMessage(jid, { text: t("parceriaLiberada", { user: soNumero(autor), usados: v.usados, limite: v.limite }), mentions: [autor] }, { quoted: msg });
+            const user = soNumero(autorAlt || autor);
+            if (r.acao === "liberar") {
+              return sock.sendMessage(jid, { text: t(r.restam === 0 ? "parceriaUltimo" : "parceriaLiberada", { user, usados: r.usados, restam: r.restam, limite: r.limite }), mentions: [autor] }, { quoted: msg });
+            }
+            if (isBotAdmin) await sock.sendMessage(jid, { delete: msg.key }).catch(() => {});
+            if (r.acao === "semcota") {
+              if (r.avisar) await sock.sendMessage(jid, { text: t("parceriaSemCota", { user, limite: r.limite }), mentions: [autor] });
+              return;
+            }
+            return sock.sendMessage(jid, { text: t("parceriaSoParceiro", { user }), mentions: [autor] });
           }
         }
       }
@@ -185,6 +203,8 @@ export async function aoReceber(sock, msg) {
     texto: args.join(" "),
     autorNum: soNumero(autorAlt || autor),
     citadoMsg: ctx.quotedMessage || null,
+    mencoes,
+    citado,
     reply: (txt, mentions = []) => sock.sendMessage(jid, { text: txt, mentions }, { quoted: msg }),
     react: (e) => sock.sendMessage(jid, { react: { text: e, key: msg.key } }).catch(() => {}),
     alvo: () => {

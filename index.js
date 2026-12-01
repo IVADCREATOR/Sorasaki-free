@@ -1,3 +1,4 @@
+import "./src/lib/silenciar.js";
 import { iniciar } from "./src/conexao.js";
 import { mostrarBanner } from "./src/lib/banner.js";
 

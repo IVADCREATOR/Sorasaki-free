@@ -16,7 +16,7 @@ export function avisoSemChave(p, eDono) {
     "",
     "*Como pegar a chave:*",
     `• Pelo site: ${LINK_CHAVE}`,
-    `• Pelo WhatsApp: mande *#chaveapi* no privado da Sorasaki Hina: ${HINA_ZAP}`,
+    `• Pelo WhatsApp: mande *#chaveapi* no privado da Sorasaki Hina oficial: ${HINA_ZAP}`,
     "",
     eDono ? `Depois mande aqui no meu privado: *${p}apikey SUA_CHAVE*` : "Avise o dono do bot para colocar a chave.",
   ].join("\n");

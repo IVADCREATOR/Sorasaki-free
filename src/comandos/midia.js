@@ -78,7 +78,7 @@ export default [
     nomes: ["apikey", "chaveapi", "setapikey"], categoria: "dono", semAluguel: true, livre: true, desc: "chave do site",
     run: async (c) => {
       const p = cfg().prefixo;
-      if (!c.isDono) return c.reply(`🔑 *Chave da API da Sorasaki (grátis)*\n\nCom ela qualquer bot usa play e figurinhas com som pelo site.\n\n• Site: ${LINK_CHAVE}\n• WhatsApp: mande *#chaveapi* no privado da Sorasaki Hina: https://wa.me/5511941763807?text=%23chaveapi\n\nQuer a Sorasaki no seu número? Pegue o código no GitHub: https://github.com/IVADCREATOR/sorasaki-free`);
+      if (!c.isDono) return c.reply(`🔑 *Chave da API da Sorasaki (grátis)*\n\nEste bot não gera chaves. Quem gera é o site ou a Sorasaki Hina oficial.\n\n• Site: ${LINK_CHAVE}\n• WhatsApp: mande *#chaveapi* no privado da Sorasaki Hina oficial: https://wa.me/5511941763807?text=%23chaveapi\n\nQuer a Sorasaki no seu número? Pegue o código no GitHub: https://github.com/IVADCREATOR/sorasaki-free`);
       const nova = (c.args[0] || "").trim();
       if (!nova) {
         const atual = chaveApi();

@@ -31,7 +31,12 @@ Feito por **IVAD**, desenvolvedor oficial da Sorasaki.
 </p>
 
 <p align="center">
+  <a href="https://www.hinahost.tech"><img src="https://img.shields.io/badge/site-hinahost.tech-b18cff?style=for-the-badge&logo=googlechrome&logoColor=e3b8ff&labelColor=0b0614"></a>
   <a href="https://whatsapp.com/channel/0029VbDgYzOL2AU7jRJrN304"><img src="https://img.shields.io/badge/canal-Sorasaki%20%E2%80%A2%20Avisos-a259ff?style=for-the-badge&logo=whatsapp&logoColor=e3b8ff&labelColor=0b0614"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.hinahost.tech"><img src="assets/neon/site.svg" alt="Site oficial: hinahost.tech" width="100%"></a>
 </p>
 
 <p align="center"><img src="assets/neon/divisor.svg" width="100%"></p>
@@ -289,7 +294,10 @@ sessao/             → criado sozinho (login do WhatsApp, não compartilhe!)
 A versão completa tem **IA que conversa com o grupo**, **antigolpe**, triagem de quem entra,
 cartão de boas-vindas com foto e muito mais.
 
-👉 **[Alugue a Sorasaki no WhatsApp](https://wa.me/5511941763807?text=%23alugar)**
+👉 **[Alugue pelo site: hinahost.tech](https://www.hinahost.tech)**, com Pix confirmado na hora e a Sorasaki entrando sozinha no grupo.
+👉 **[Ou alugue pelo WhatsApp](https://wa.me/5511941763807?text=%23alugar)**
+
+No site também tem **figurinhas com som** (uma ou pacote) e o **RPG da Sorasaki**, com o mesmo saldo do WhatsApp e do Telegram.
 
 <p align="center"><img src="assets/neon/divisor.svg" width="100%"></p>
 

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0614"/>
+      <stop offset="1" stop-color="#1a0a33"/>
+    </linearGradient>
+    <linearGradient id="borda" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b2cff"/>
+      <stop offset="0.5" stop-color="#e3b8ff"/>
+      <stop offset="1" stop-color="#7b2cff"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="botao" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b2cff"/>
+      <stop offset="1" stop-color="#a259ff"/>
+    </linearGradient>
+    <filter id="brilho" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b1"/>
+      <feGaussianBlur stdDeviation="12" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .rotulo { font: 700 15px 'Segoe UI', Verdana, sans-serif; letter-spacing: 8px; fill: #c79bff; }
+      .dominio { font: 800 56px 'Segoe UI', Verdana, sans-serif; letter-spacing: 4px; fill: #f3e6ff; }
+      .itens { font: 600 17px 'Segoe UI', Verdana, sans-serif; letter-spacing: 2px; fill: #d9c2ff; }
+      .botao { font: 800 16px 'Segoe UI', Verdana, sans-serif; letter-spacing: 3px; fill: #ffffff; }
+      .pulso { animation: pulso 3s ease-in-out infinite; }
+      .pisca { animation: pisca 6s infinite; }
+      @keyframes pulso { 0%,100% { opacity: .6 } 50% { opacity: 1 } }
+      @keyframes pisca { 0%,30%,34%,100% { opacity: 1 } 32% { opacity: .4 } }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="892" height="222" rx="22" fill="url(#fundo)"/>
+  <rect x="4" y="4" width="892" height="222" rx="22" fill="none" stroke="url(#borda)" stroke-width="3" filter="url(#brilho)" class="pulso"/>
+  <text x="450" y="52" text-anchor="middle" class="rotulo">SITE OFICIAL</text>
+  <g filter="url(#brilho)" class="pisca">
+    <text x="450" y="114" text-anchor="middle" class="dominio" stroke="#a259ff" stroke-width="1.5">HINAHOST.TECH</text>
+  </g>
+  <text x="450" y="150" text-anchor="middle" class="itens">ALUGUEL NO PIX  ·  FIGURINHAS COM SOM  ·  RPG NO SITE</text>
+  <rect x="330" y="168" width="240" height="40" rx="20" fill="url(#botao)" filter="url(#brilho)" class="pulso"/>
+  <rect x="330" y="168" width="240" height="40" rx="20" fill="url(#botao)"/>
+  <text x="450" y="194" text-anchor="middle" class="botao">ACESSAR O SITE</text>
+  <g fill="#e3b8ff" class="pulso">
+    <circle cx="60" cy="50" r="2"/><circle cx="110" cy="180" r="1.5"/><circle cx="830" cy="46" r="2"/>
+    <circle cx="790" cy="190" r="1.5"/><circle cx="210" cy="36" r="1.2"/><circle cx="690" cy="28" r="1.2"/>
+  </g>
+</svg>

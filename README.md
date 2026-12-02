@@ -55,6 +55,15 @@ Feito por **IVAD**, desenvolvedor oficial da Sorasaki.
 | parcerias (links liberados por dia) | | aluguel com Pix, cartão e saldo |
 | lista negra (remove ao entrar) | | |
 
+### 🎵 Play e figurinhas com som (pelo site)
+| Comando | O que faz |
+|---|---|
+| `#play nome ou link` | Música do YouTube, TikTok, Instagram, SoundCloud e mais |
+| `#figsom` | Figurinha **com som** de um vídeo (responda o vídeo ou mande um link) |
+| `#figaudio` | O mesmo que `#figsom` |
+
+Esses comandos funcionam pela API do site **[hinahost.tech](https://www.hinahost.tech)**, com uma **chave grátis** (50 pedidos por dia). Veja como ligar em [Chave da API](#-chave-da-api-play-e-figurinhas-com-som).
+
 ### 🎮 RPG completo
 Economia, diário, trabalho, crime, banco, roubo, empréstimos, cassino com 15 jogos, bolsa de ações, poupança e CDB, propriedades e caixas misteriosas, coletas (pescar, minerar, caçar), missões, desafios, níveis, rankings, molduras, títulos, conquistas, VIP, enquetes e jogos (forca, quiz, anagrama, velha...).
 
@@ -219,6 +228,17 @@ Esqueceu o prefixo? Mande só `prefixo` que a bot responde.
 #setmsg ativado 🟢 Ligado!    → troca uma mensagem
 #resetmsg ativado             → volta ao padrão
 ```
+
+### 🔑 Chave da API (play e figurinhas com som)
+O play e as figurinhas com som são feitos no site **hinahost.tech**. A chave é **grátis**:
+
+1. Crie a sua conta em **[hinahost.tech/entrar](https://www.hinahost.tech/entrar)** e confirme o WhatsApp.
+2. Pegue a chave em **[hinahost.tech/conta](https://www.hinahost.tech/conta)**, ou mande `#chaveapi` no privado da **[Sorasaki Hina](https://wa.me/5511941763807?text=%23chaveapi)**.
+3. No privado da sua bot, mande:
+```
+#apikey sora_SUA_CHAVE
+```
+Também dá para colocar na variável de ambiente `SORASAKI_API_KEY`. Com `#apikey` sem nada você vê quantos pedidos usou hoje. Sem a chave, a bot avisa no grupo como pegar uma.
 
 ### 💎 Aluguel (opcional)
 Vem **desligado**: a bot funciona em qualquer grupo. Se quiser cobrar:

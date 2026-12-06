@@ -42,7 +42,16 @@ export async function chamarApi(acao, { json = null, corpo = null, tipo = null, 
   }
   const tipoResp = String(r.headers.get("content-type") || "");
   if (r.ok && !tipoResp.includes("application/json")) return { arquivo: Buffer.from(await r.arrayBuffer()), headers: r.headers };
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok || d.ok === false) throw new ErroApi(r.status, d.erro || "falhou", d.message || "O site recusou o pedido.");
+  const bruto = await r.text().catch(() => "");
+  let d = {};
+  try { d = JSON.parse(bruto); } catch {}
+  if (!r.ok || d.ok === false) {
+    if (d.message) throw new ErroApi(r.status, d.erro || "falhou", d.message);
+    const cf = r.headers.get("cf-mitigated") || /cloudflare|cf-ray|just a moment/i.test(bruto.slice(0, 3000)) ? " cloudflare" : "";
+    console.log(`⚠️ API do site: HTTP ${r.status}${cf} em ${acao} | ${bruto.replace(/\s+/g, " ").slice(0, 160)}`);
+    if (r.status === 502 || r.status === 503 || r.status === 504 || r.status === 524) throw new ErroApi(r.status, "fora", `O site está fora do ar ou demorou demais agora (HTTP ${r.status}). Tente de novo em instantes.`);
+    if (cf) throw new ErroApi(r.status, "bloqueado", `A proteção do site barrou o pedido (HTTP ${r.status}). Avise o dono do site.`);
+    throw new ErroApi(r.status, "falhou", `O site recusou o pedido (HTTP ${r.status}).`);
+  }
   return d;
 }

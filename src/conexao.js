@@ -11,6 +11,7 @@ import { iniciarPagamentos } from "./comandos/aluguel.js";
 import { aoReceber, marcarEnviada, metaEmCache } from "./mensagens.js";
 import { aoMudarParticipantes } from "./eventos.js";
 import { primeiraConfig } from "./lib/primeira-config.js";
+import { iniciarHorarios } from "./lib/horarios.js";
 
 const PASTA_SESSAO = path.resolve("sessao");
 const silencioso = pino({ level: "silent" });
@@ -105,6 +106,7 @@ export async function iniciar() {
       clearInterval(vigia);
       vigia = iniciarVigia(sock, t);
       iniciarPagamentos(sock);
+      iniciarHorarios(sock);
       console.log(`🌸 ${cfg().nomeBot} conectada como ${soNumero(sock.user?.id)}`);
       setTimeout(() => primeiraConfig(sock).catch((e) => console.error("[config]", e.message)), 1500);
     }

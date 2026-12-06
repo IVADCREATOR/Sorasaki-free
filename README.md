@@ -46,7 +46,7 @@ Feito por **IVAD**, desenvolvedor oficial da Sorasaki.
 | 🛡️ Administração | 🎉 Brincadeiras | 👑 Dono |
 |---|---|---|
 | ban, add, promover, rebaixar | ship, rank, sorteio | nome, prefixo e rodapé |
-| abrir e fechar grupo | dado, moeda, chance | foto do menu e do bot |
+| abrir e fechar grupo (e horário automático: fechargp / abrirgp) | dado, moeda, chance | foto do menu e do bot |
 | antilink e antipalavrão | piada, verdade, desafio | **todas as mensagens editáveis** |
 | bem-vindo com foto e saída | termômetros (gado, chato...) | botões liga/desliga |
 | advertências (3 = ban) | interações com GIF (beijo, abraço, soco, chute...) | transmissão, entrar e sair |

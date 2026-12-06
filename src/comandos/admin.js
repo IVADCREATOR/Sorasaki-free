@@ -4,6 +4,7 @@ import path from "node:path";
 import { downloadMediaMessage } from "baileys";
 import { soNumero } from "../lib/config.js";
 import { enviarBemVindo, fotoPropriaBv } from "../eventos.js";
+import { lerHorario } from "../lib/horarios.js";
 
 const onOff = (chave) => async (c) => {
   const v = c.args[0];
@@ -20,6 +21,29 @@ const mudarMembro = (acao, chaveTexto) => async (c) => {
   return c.reply(t(chaveTexto, { user: soNumero(quem) }), [quem]);
 };
 
+const horario = (chave, feito, verbo) => async (c) => {
+  const v = (c.args[0] || "").toLowerCase();
+  const outro = chave === "fecharAs" ? c.g.abrirAs : c.g.fecharAs;
+  const emoji = verbo === "fechar" ? "🔒" : "🔓";
+  if (!v) {
+    const atual = c.g[chave] ? `Está programado para *${verbo}* às *${c.g[chave]}*, todos os dias.` : `Nenhum horário para *${verbo}* o grupo.`;
+    return c.reply(`${emoji} *${verbo === "fechar" ? "Fechar" : "Abrir"} o grupo automaticamente*\n\n${atual}\n\n• *${c.prefixo}${c.cmd} 22:00* — ${verbo} todo dia às 22h\n• *${c.prefixo}${c.cmd} off* — desliga\n\n_Horário de Brasília. Eu preciso ser admin do grupo._`);
+  }
+  if (["off", "0", "desligar", "parar"].includes(v)) {
+    delete c.g[chave];
+    delete c.g[feito];
+    c.salvarGrupo();
+    return c.reply(`${emoji} Pronto, não vou mais ${verbo} o grupo sozinha.`);
+  }
+  const hora = lerHorario(c.texto);
+  if (!hora) return c.reply(`⚠️ Horário inválido. Use assim: *${c.prefixo}${c.cmd} 22:00* (ou *22h*, *7:30*).`);
+  if (outro === hora) return c.reply("⚠️ Esse horário já está marcado para a ação contrária. Escolha outro.");
+  c.g[chave] = hora;
+  delete c.g[feito];
+  c.salvarGrupo();
+  return c.reply(`${emoji} Combinado! Vou *${verbo}* o grupo todos os dias às *${hora}* (horário de Brasília).${outro ? `\n${verbo === "fechar" ? "🔓 Abre" : "🔒 Fecha"} às *${outro}*.` : ""}\n\nPara desligar: *${c.prefixo}${c.cmd} off*`);
+};
+
 const ADM = { grupo: true, admin: true, categoria: "admin" };
 const ADM_BOT = { ...ADM, botAdmin: true };
 
@@ -31,6 +55,9 @@ export default [
 
   { nomes: ["abrir"], ...ADM_BOT, run: async (c) => { await c.sock.groupSettingUpdate(c.jid, "not_announcement"); return c.reply(t("grupoAberto")); } },
   { nomes: ["fechar"], ...ADM_BOT, run: async (c) => { await c.sock.groupSettingUpdate(c.jid, "announcement"); return c.reply(t("grupoFechado")); } },
+
+  { nomes: ["fechargp", "fechargrupo", "autofechar"], ...ADM_BOT, desc: "horário/off", run: horario("fecharAs", "fechouEm", "fechar") },
+  { nomes: ["abrirgp", "abrirgrupo", "autoabrir"], ...ADM_BOT, desc: "horário/off", run: horario("abrirAs", "abriuEm", "abrir") },
 
   { nomes: ["antilink"], ...ADM, desc: "1/0", run: onOff("antilink") },
   { nomes: ["antipalavrao"], ...ADM, desc: "1/0", run: onOff("antipalavrao") },

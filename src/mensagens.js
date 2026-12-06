@@ -25,6 +25,7 @@ export const esquecerGrupo = (jid) => metas.delete(jid);
 
 export const metaEmCache = (jid) => metas.get(jid)?.meta;
 
+const PERGUNTA_PREFIXO = /^(qual\s+(é\s+|e\s+)?(o\s+)?(seu\s+)?)?prefixo\s*\??$/i;
 const APOSTAS_CMDS = new Set(["apostar", "aposta", "bet", "cassino", "caixas", "caixamisteriosa", "abrircaixa", "lootbox"]);
 const recargas = new Map();
 function recargaDe(def) {
@@ -180,7 +181,7 @@ export async function aoReceber(sock, msg) {
     if (consumiu) return;
   }
 
-  if (!usado && /^prefixo$/i.test(texto) && !msg.key.fromMe && (!isGroup || ativo)) return sock.sendMessage(jid, { text: `🔣 Meu prefixo é *${prefixo}*${c.multiprefixo ? `\nTambém aceito: ${prefixosExtras().join(" ")}` : ""}\nEx: ${prefixo}menu` }, { quoted: msg });
+  if (!usado && PERGUNTA_PREFIXO.test(texto.trim()) && !msg.key.fromMe) return sock.sendMessage(jid, { text: `🔣 Meu prefixo atual é *${prefixo}*${c.multiprefixo ? `\nTambém aceito: ${prefixosExtras().join(" ")}` : ""}\n\nEx: *${prefixo}menu*` }, { quoted: msg });
   if (!usado) return;
   const [nome, ...args] = texto.slice(usado.length).trim().split(/\s+/);
   const cmd = (nome || "").toLowerCase();
